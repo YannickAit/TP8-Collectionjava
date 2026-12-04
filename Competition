@@ -1,0 +1,95 @@
+import java.util.HashSet;
+import java.util.TreeSet;
+
+public class Competition {
+
+    static class Participant {
+        private String nom;
+        private int score;
+
+        Participant(String nom, int score) {
+            this.nom = nom;
+            this.score = score;
+        }
+
+        public String getNom() {
+            return nom;
+        }
+
+        public void setNom(String nom) {
+            this.nom = nom;
+        }
+
+        public int getScore() {
+            return score;
+        }
+
+        public void setScore(int score) {
+            this.score = score;
+        }
+
+        public String toString() {
+            return nom + " " + score  ;
+        }
+    }
+
+    static class Amateur extends Participant {
+
+        Amateur(String nom, int score) {
+            super(nom, score);
+        }
+    }
+
+    static class Competiteur extends Participant implements Comparable<Competiteur> {
+
+        Competiteur(String nom, int score) {
+            super(nom, score);
+        }
+
+        public int compareTo(Competiteur autre) {
+            if (this.getScore() != autre.getScore()) {
+                return autre.getScore() - this.getScore();
+            }
+            return this.getNom().compareTo(autre.getNom());
+        }
+    }
+
+    private HashSet<Amateur> amateurs = new HashSet<>();
+    private TreeSet<Competiteur> competiteurs = new TreeSet<>();
+
+    public void ajouterAmateur(Amateur a) {
+        amateurs.add(a);
+    }
+
+    public void ajouterCompetiteur(Competiteur c) {
+        competiteurs.add(c);
+    }
+
+    public void afficher() {
+        System.out.println("Amateurs (pas de classement)");
+        for (Amateur a : amateurs) {
+            System.out.println("  " + a);
+        }
+        System.out.println("Competiteurs (classement)");
+        int rang = 1;
+        for (Competiteur c : competiteurs) {
+            System.out.println("  " + rang  + c);
+            rang++;
+        }
+    }
+
+    public static void main(String[] args) {
+        Competition comp = new Competition();
+
+        comp.ajouterAmateur(new Amateur("Paul", 40));
+        comp.ajouterAmateur(new Amateur("Lea", 75));
+        comp.ajouterAmateur(new Amateur("Hugo", 10));
+
+        comp.ajouterCompetiteur(new Competiteur("Marie", 80));
+        comp.ajouterCompetiteur(new Competiteur("Karim", 95));
+        comp.ajouterCompetiteur(new Competiteur("Sofia", 60));
+        comp.ajouterCompetiteur(new Competiteur("Tom", 80));
+
+        comp.afficher();
+    }
+}

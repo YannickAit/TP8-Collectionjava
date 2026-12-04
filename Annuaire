@@ -1,0 +1,40 @@
+import java.util.HashMap;
+import java.util.Map;
+
+public class Annuaire {
+
+    private HashMap<String, Long> numeros = new HashMap<>();
+
+    public void ajouter(String nom, long numero) {
+        numeros.put(nom, numero);
+    }
+
+    public Long chercher(String nom) {
+        return numeros.get(nom);
+    }
+
+    public void supprimer(String nom) {
+        numeros.remove(nom);
+    }
+
+    public void afficher() {
+        for (Map.Entry<String, Long> e : numeros.entrySet()) {
+            System.out.println(e.getKey() + " 0 " + e.getValue());
+        }
+    }
+
+    public static void main(String[] args) {
+        Annuaire a = new Annuaire();
+        a.ajouter("Paul", 612345678L);
+        a.ajouter("Lea", 698765432L);
+        a.ajouter("Hugo", 491234567L);
+        a.afficher();
+
+        System.out.println("Lea  0" + a.chercher("Lea"));
+        System.out.println("Inconnu  " + a.chercher("Inconnu"));
+
+        a.ajouter("Paul", 700000000L);
+        a.supprimer("Hugo");
+        a.afficher();
+    }
+}
